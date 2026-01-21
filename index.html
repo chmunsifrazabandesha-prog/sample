@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royvex Collection | Premium Clothing</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1a1a1a;
+            --accent-color: #d4af37; /* Gold */
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            padding-top: 76px; /* Space for fixed navbar */
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            color: var(--accent-color) !important;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            color: white !important;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+
+        .cart-badge {
+            background-color: var(--accent-color);
+            color: black;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('banner.jpeg');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .btn-gold {
+            background-color: var(--accent-color);
+            color: black;
+            font-weight: 600;
+            border: none;
+            padding: 10px 30px;
+            transition: all 0.3s;
+        }
+
+        .btn-gold:hover {
+            background-color: #b5952f;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Products */
+        .section-title {
+            position: relative;
+            margin-bottom: 40px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .product-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            background-color: #eee;
+        }
+
+        .product-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .price-tag {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+        }
+
+        .btn-add-cart:hover {
+            background-color: #333;
+            color: var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: #ccc;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        /* Toast */
+        .toast-container {
+            z-index: 1060;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-crown me-2"></i>Royvex Collection</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item ms-3">
+                        <button class="btn btn-outline-light position-relative" data-bs-toggle="modal" data-bs-target="#cartModal">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill cart-badge" id="cart-count">
+                                0
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-3">Elevate Your Style</h1>
+            <p class="lead mb-4">Exclusive designs for the modern individual. Up to 50% OFF on new arrivals.</p>
+            <a href="#products" class="btn btn-gold btn-lg">Shop Collection</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="container py-5">
+        <h2 class="text-center section-title">Featured Collection</h2>
+        
+        <!-- Filter Buttons -->
+        <div class="d-flex justify-content-center mb-4">
+            <button class="btn btn-outline-dark me-2 active" onclick="filterProducts('all')">All</button>
+            <button class="btn btn-outline-dark me-2" onclick="filterProducts('men')">Men</button>
+            <button class="btn btn-outline-dark" onclick="filterProducts('women')">Women</button>
+        </div>
+
+        <div class="row g-4" id="product-grid">
+            <!-- Products will be injected here by JS -->
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title"><i class="fas fa-shopping-bag me-2"></i>Your Cart</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-items-container">
+                        <p class="text-center text-muted">Your cart is empty.</p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-4 border-top pt-3">
+                        <h5>Total Amount:</h5>
+                        <h4 class="text-success" id="cart-total">Rs. 0</h4>
+                    </div>
+                </div>
+                
+                <!-- Checkout Form -->
+                <div class="modal-body border-top bg-light">
+                    <h6 class="mb-3">Checkout Details</h6>
+                    <form id="checkout-form">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="customerName" required placeholder="John Doe">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="customerPhone" required placeholder="0300-1234567">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Delivery Address</label>
+                            <textarea class="form-control" id="customerAddress" rows="2" required placeholder="House #, Street, City"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-gold w-100">
+                            <i class="fas fa-paper-plane me-2"></i>Place Order via Email
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    Item added to cart!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <h4 class="text-white mb-3">Royvex Collection</h4>
+            <div class="mb-3">
+                <a href="https://www.facebook.com/profile.php?id=61586952141614" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/royvex_collection_/?hl=en" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                
+            </div>
+            <p class="small mb-0">&copy; 2026 Royvex Collection. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Application Logic -->
+    <script>
+        // --- Configuration ---
+        const OWNER_EMAIL = "chmunsifrazabandesha@gmail.com"; // CHANGE THIS TO YOUR EMAIL
+
+        // --- Data ---
+        const products = [
+            { id: 1, name: "shalwar kameez", category: "women", price: 12000, img: "01.jpeg" },
+            { id: 2, name: "Floral Summer Dress", category: "women", price: 4500, img: "02.jpeg" },
+            { id: 3, name: "Urban Denim Jacket", category: "men", price: 3200, img: "https://images.unsplash.com/photo-1523205565295-f8e91625443b?auto=format&fit=crop&w=400&q=80" },
+            { id: 4, name: "Silk Evening Gown", category: "women", price: 15000, img: "03.jpeg" },
+            { id: 5, name: "Casual White Tee", category: "men", price: 1200, img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=400&q=80" },
+            { id: 6, name: "Designer Handbag", category: "women", price: 8500, img: "04.jpeg" },
+            { id: 7, name: "Leather Boots", category: "men", price: 6500, img: "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=400&q=80" },
+            { id: 8, name: "Embroidered Kurta", category: "women", price: 3800, img: "05.jpeg" },
+        ];
+
+        let cart = [];
+
+        // --- Functions ---
+
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            const filteredProducts = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'col-md-6 col-lg-3';
+                card.innerHTML = `
+                    <div class="product-card h-100 shadow-sm">
+                        <div class="product-img-wrapper">
+                            <img src="${product.img}" alt="${product.name}">
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-truncate">${product.name}</h5>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge bg-light text-dark border capitalize">${product.category}</span>
+                                <span class="price-tag">Rs. ${product.price.toLocaleString()}</span>
+                            </div>
+                            <button onclick="addToCart(${product.id})" class="btn btn-add-cart mt-auto py-2">
+                                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProducts(category) {
+            // Update active button state
+            const buttons = document.querySelectorAll('.btn-outline-dark');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            renderProducts(category);
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartUI();
+            showToast();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        function updateCartUI() {
+            // Update Badge
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').innerText = totalCount;
+
+            // Update Modal Content
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-center text-muted my-5">Your cart is empty.</p>';
+                totalEl.innerText = 'Rs. 0';
+                return;
+            }
+
+            let html = '<ul class="list-group list-group-flush">';
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                html += `
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <div class="d-flex align-items-center">
+                            <img src="${item.img}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;" class="me-3">
+                            <div>
+                                <h6 class="mb-0">${item.name}</h6>
+                                <small class="text-muted">Rs. ${item.price}</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span class="mx-2 fw-bold">${item.quantity}</span>
+                            <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            <button class="btn btn-sm text-danger ms-2" onclick="removeFromCart(${item.id})"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </li>
+                `;
+            });
+            html += '</ul>';
+            
+            container.innerHTML = html;
+            totalEl.innerText = `Rs. ${total.toLocaleString()}`;
+        }
+
+        function showToast() {
+            const toastEl = document.getElementById('liveToast');
+            const toast = new bootstrap.Toast(toastEl);
+            toast.show();
+        }
+
+        // --- Checkout Logic (Email Generation) ---
+        document.getElementById('checkout-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('customerAddress').value;
+
+            // calculate total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            // Construct Email Body
+            let emailBody = `New Order from Royvex Collection\n\n`;
+            emailBody += `Customer Details:\n`;
+            emailBody += `Name: ${name}\n`;
+            emailBody += `Phone: ${phone}\n`;
+            emailBody += `Address: ${address}\n\n`;
+            emailBody += `Order Summary:\n`;
+            emailBody += `--------------------------------\n`;
+            
+            cart.forEach(item => {
+                emailBody += `- ${item.name} x ${item.quantity} (Rs. ${item.price * item.quantity})\n`;
+            });
+            
+            emailBody += `--------------------------------\n`;
+            emailBody += `Total Amount: Rs. ${total.toLocaleString()}\n`;
+
+            // Encode for URL
+            const subject = encodeURIComponent("New Order - Royvex Collection");
+            const body = encodeURIComponent(emailBody);
+
+            // Open Mail Client
+            window.location.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+        });
+
+        // Initialize
+        renderProducts();
+    </script>
+</body>
+</html>
